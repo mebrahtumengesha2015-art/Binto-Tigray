@@ -600,8 +600,8 @@ const firebaseConfig = {
       const boostLog = JSON.parse(localStorage.getItem("binto_boost_log") || "{}");
       const countToday = boostLog[today] || 0;
 
-      if (countToday >= 2) {
-        alert("⚠️ በቀን እስከ 2 ጊዜ ብቻ Free Boost ማድረግ ይችላሉ። ነገ እንደገና ይሞክሩ!");
+      if (countToday >= 5) {
+        alert("⚠️ በቀን እስከ 5 ጊዜ ብቻ Free Boost ማድረግ ይችላሉ። ነገ እንደገና ይሞክሩ!");
         return;
       }
 
