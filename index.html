@@ -28,15 +28,8 @@
       --boost-border: #eab308;
       --danger: #dc2626;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans Ethiopic', sans-serif;
-    }
-    html, body {
-      height: 100%;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Ethiopic', sans-serif; }
+    html, body { height: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -50,7 +43,7 @@
     header {
       background: linear-gradient(135deg, #0f766e, #0d9488);
       color: #ffffff;
-      padding: 12px 14px;
+      padding: 11px 13px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -58,203 +51,90 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    header h1 {
-      font-size: 20px;
-      font-weight: 900;
-      white-space: nowrap;
+    header h1 { font-size: 19px; font-weight: 900; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-icon-circle {
+      width: 36px; height: 36px; border-radius: 10px; border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; text-decoration: none; cursor: pointer;
     }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .btn-green-call { background: #16a34a; color: #fff; }
+    .btn-blue-tg { background: #0284c7; color: #fff; }
     .btn-fav-icon {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .btn-fav-icon.active {
-      background: #fee2e2;
-      color: #dc2626;
-      border-color: #ffffff;
-    }
+    .btn-fav-icon.active { background: #fee2e2; color: #dc2626; border-color: #fff; }
     .btn-post-main {
       background: #ffffff;
       color: var(--primary-dark);
       border: none;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     }
-    .main-wrapper {
-      flex: 1;
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 12px;
-    }
+    .main-wrapper { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 12px; }
     .filter-box {
-      background: var(--card);
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+      background: var(--card); padding: 12px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 9px;
     }
-    .market-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
+    .market-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .tab-btn {
-      padding: 8px 4px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--text);
-      white-space: nowrap;
+      padding: 8px 4px; border: 1.5px solid var(--border); background: #f8fafc;
+      border-radius: 9px; font-size: 14px; font-weight: 800; cursor: pointer;
+      color: var(--text); white-space: nowrap;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      background: #fff;
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--text); background: #fff;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     .ad-banner-box {
-      background: linear-gradient(90deg, #fefce8, #fef9c3);
-      border: 1.5px dashed #eab308;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      background: linear-gradient(90deg, #fefce8, #fef9c3); border: 1.5px dashed #eab308;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px;
     }
     .ad-banner-btn {
-      background: var(--boost-yellow);
-      color: #000;
-      border: 1.5px solid var(--boost-border);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
+      background: var(--boost-yellow); color: #000; border: 1.5px solid var(--boost-border);
+      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap;
     }
     .card {
-      background: var(--card);
-      border-radius: 16px;
-      border: 1.5px solid var(--border);
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      position: relative;
+      background: var(--card); border-radius: 16px; border: 1.5px solid var(--border);
+      padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); position: relative;
     }
-    .card.boosted {
-      border: 2.5px solid var(--boost-border);
-      background: #fefce8;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .badge {
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
+    .card.boosted { border: 2.5px solid var(--boost-border); background: #fefce8; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge { padding: 3px 9px; border-radius: 7px; font-size: 12.5px; font-weight: 800; }
     .badge-b2b { background: #dbeafe; color: #1e40af; }
     .badge-b2c { background: #fce7f3; color: #9d174d; }
     .badge-sector { background: #ccfbf1; color: #115e59; }
     .badge-role { background: #e2e8f0; color: #0f172a; }
     .badge-boost { background: var(--boost-yellow); color: #000; }
-    .card-img-wrap {
-      position: relative;
-      margin: 10px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #e2e8f0;
-    }
-    .card-img {
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
+    .card-img-wrap { position: relative; margin: 10px 0; border-radius: 12px; overflow: hidden; background: #e2e8f0; }
+    .card-img { width: 100%; max-height: 260px; object-fit: cover; display: block; cursor: zoom-in; }
     .sold-stamp {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-12deg);
-      background: rgba(220, 38, 38, 0.92);
-      color: #fff;
-      padding: 9px 16px;
-      font-size: 18px;
-      font-weight: 900;
-      border: 3px solid #fff;
-      border-radius: 10px;
-      pointer-events: none;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+      background: rgba(220, 38, 38, 0.92); color: #fff; padding: 9px 16px;
+      font-size: 18px; font-weight: 900; border: 3px solid #fff; border-radius: 10px; pointer-events: none;
     }
     .card-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #0f172a; }
     .card-price { font-size: 20px; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; }
-    .card-meta { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .card-meta { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+    .card-time { font-size: 13px; color: #64748b; margin-bottom: 8px; }
     .btn-boost {
-      width: 100%;
-      background: var(--boost-yellow);
-      color: #000000;
-      border: 2px solid var(--boost-border);
-      padding: 11px;
-      border-radius: 11px;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: 10px 0;
+      width: 100%; background: var(--boost-yellow); color: #000000; border: 2px solid var(--boost-border);
+      padding: 11px; border-radius: 11px; font-size: 15px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0;
       box-shadow: 0 3px 0 var(--boost-border);
     }
     .btn-boost:active { transform: translateY(2px); box-shadow: none; }
@@ -266,35 +146,36 @@
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200; overflow-y: auto; padding: 14px; }
     .modal-box { background: #fff; max-width: 540px; margin: 16px auto; padding: 18px; border-radius: 16px; display: flex; flex-direction: column; gap: 11px; }
     .btn-submit { background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 17px; font-weight: 900; cursor: pointer; }
-    footer { background: #ffffff; border-top: 1px solid var(--border); text-align: center; padding: 16px 12px; font-size: 14px; color: var(--muted); margin-top: auto; }
-    .footer-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-    .footer-contact a { color: var(--primary-dark); text-decoration: none; background: #f0fdfa; border: 1px solid #99f6e4; padding: 5px 11px; border-radius: 8px; font-size: 13.5px; font-weight: 800; }
+    footer { background: #ffffff; border-top: 1px solid var(--border); text-align: center; padding: 14px 12px; font-size: 14px; color: var(--muted); margin-top: auto; }
   </style>
 </head>
 <body>
   <header>
     <h1>ቢንቶ ትግራይ</h1>
     <div class="header-actions">
-      <button class="btn-fav-icon" onclick="toggleFavoritesView()" id="favFilterBtn" title="ተወዳጆች">❤️</button>
-      <button class="btn-post-main" onclick="openModal('postModal')">➕ ማስታወቂያ ለጥፍ</button>
+      <a class="btn-icon-circle btn-green-call" href="tel:0914311715" title="ይደውሉ">📞</a>
+      <a class="btn-icon-circle btn-blue-tg" href="https://t.me" target="_blank" title="ቴሌግራም">💬</a>
+      <button class="btn-icon-circle btn-fav-icon" onclick="toggleFavoritesView()" id="favFilterBtn" title="ተወዳጆች">❤️</button>
+      <button class="btn-post-main" onclick="openModal('postModal')">➕ ለጥፍ</button>
     </div>
   </header>
 
   <div class="main-wrapper">
     <div class="filter-box">
-      <div class="market-tabs">
-        <button class="tab-btn active" onclick="setMarketFilter('ALL', this)">ሁሉም</button>
-        <button class="tab-btn" onclick="setMarketFilter('B2B', this)">🏭 B2B (ጅምላ)</button>
-        <button class="tab-btn" onclick="setMarketFilter('B2C', this)">🛍 B2C (ችርቻሮ)</button>
+      <div class="filter-row">
+        <select id="filterZone" onchange="updateFilterWoredas(); renderListings()">
+          <option value="">ሁሉም ዞኖች</option>
+        </select>
+        <select id="filterWoreda" onchange="renderListings()">
+          <option value="">ሁሉም ወረዳዎች</option>
+        </select>
       </div>
-
-      <input type="text" id="searchInput" placeholder="🔍 ዕቃ፣ አገልግሎት ወይም ባለሙያ ይፈልጉ..." oninput="renderListings()" />
 
       <div class="filter-row">
         <select id="filterSector" onchange="updateFilterSubcategories(); renderListings()">
           <option value="">ሁሉም ዘርፎች (8)</option>
           <option value="food">🛒 ሸቀጣሸቀጥና ምግብ</option>
-          <option value="construction">🏗 የግንባታ ዕቃዎች</option>
+          <option value="construction">🏗 የግንባታ ዕቃዎችና ኮንስትራክሽን</option>
           <option value="realestate">🏠 ቤትና መሬት</option>
           <option value="vehicles">🚗 ተሽከርካሪና ማሽነሪ</option>
           <option value="electronics">📱 ኤሌክትሮኒክስ</option>
@@ -308,14 +189,13 @@
         </select>
       </div>
 
-      <div class="filter-row">
-        <select id="filterZone" onchange="updateFilterWoredas(); renderListings()">
-          <option value="">ሁሉም ዞኖች</option>
-        </select>
-        <select id="filterWoreda" onchange="renderListings()">
-          <option value="">ሁሉም ወረዳዎች</option>
-        </select>
+      <div class="market-tabs">
+        <button class="tab-btn active" onclick="setMarketFilter('ALL', this)">ሁሉም</button>
+        <button class="tab-btn" onclick="setMarketFilter('B2B', this)">🏭 B2B (ጅምላ)</button>
+        <button class="tab-btn" onclick="setMarketFilter('B2C', this)">🛍 B2C (ችርቻሮ)</button>
       </div>
+
+      <input type="text" id="searchInput" placeholder="🔍 ዕቃ፣ አገልግሎት ወይም ባለሙያ ይፈልጉ..." oninput="renderListings()" />
     </div>
 
     <div class="ad-banner-box" id="adsBannerBox">
@@ -329,34 +209,27 @@
   </div>
 
   <footer>
-    <div class="footer-contact">
-      <a href="tel:0914311715">📞 ይደውሉ: 0914311715</a>
-      <a href="https://t.me" target="_blank">💬 ቴሌግራም: @mebrie23</a>
-      <a href="https://t.me" target="_blank">📢 ቻናል: @BintoTigray</a>
-    </div>
     <p>© <span id="adminTrigger" onclick="handleSecretAdminTap()" style="cursor:pointer;">ቢንቶ ትግራይ</span> — የትግራይ ዲጂታል ገበያ</p>
   </footer>
-
-  <!-- Post Listing Modal -->
   <div class="modal" id="postModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:20px; font-weight:900;">➕ አዲስ ማስታወቂያ መለጠፊያ</h2>
+        <h2 style="font-size:19px; font-weight:900;">➕ አዲስ ማስታወቂያ መለጠፊያ</h2>
         <button class="btn-util" onclick="closeModal('postModal')">✖ ዝጋ</button>
       </div>
 
-      <label>የገበያ አይነት ይምረጡ፦</label>
+      <label>የገበያ አይነት፦</label>
       <select id="postMarketType">
-        <option value="B2C">🛍 B2C (ችርቻሮ — ለግለሰብ ተጠቃሚዎች)</option>
-        <option value="B2B">🏭 B2B (ጅምላ — ለነጋዴዎችና ድርጅቶች)</option>
+        <option value="B2C">🛍 B2C (ችርቻሮ — ለግለሰብ)</option>
+        <option value="B2B">🏭 B2B (ጅምላ — ለነጋዴና ድርጅት)</option>
       </select>
 
       <div class="filter-row">
         <div>
-          <label>ዘርፍ ይምረጡ፦</label>
-          <select id="postSector" onchange="updatePostSubcategories(); updateDynamicRoles()">
+          <label>ዘርፍ፦</label>
+          <select id="postSector" onchange="updatePostSubcategories(); updateDynamicRoles();">
             <option value="food">🛒 ሸቀጣሸቀጥና ምግብ</option>
-            <option value="construction">🏗 የግንባታ ዕቃዎች</option>
+            <option value="construction">🏗 የግንባታ ዕቃዎችና ኮንስትራክሽን</option>
             <option value="realestate">🏠 ቤትና መሬት</option>
             <option value="vehicles">🚗 ተሽከርካሪና ማሽነሪ</option>
             <option value="electronics">📱 ኤሌክትሮኒክስ</option>
@@ -367,15 +240,16 @@
         </div>
         <div>
           <label>ንዑስ ዝርዝር፦</label>
-          <select id="postSubcategory"></select>
+          <select id="postSubcategory" onchange="toggleCustomInput('postSubcategory', 'customSubcatInput')"></select>
         </div>
       </div>
+      <input type="text" id="customSubcatInput" placeholder="ንዑስ ዝርዝሩን እዚህ ይጻፉ..." style="display:none;" maxlength="40" />
 
       <label>የእርስዎ ሚና፦</label>
       <select id="postRole"></select>
 
       <label>ርዕስ (ምን ይሸጣሉ / ያከራያሉ / ይፈልጋሉ?)፦</label>
-      <input type="text" id="postTitle" placeholder="ምሳሌ፦ ንፁህ ጤፍ፣ ባለ 2 መኝታ ቤት..." maxlength="80" />
+      <input type="text" id="postTitle" placeholder="ምሳሌ፦ ንፁህ ጤፍ፣ የፕላን ማጽደቅ..." maxlength="80" />
 
       <div class="filter-row">
         <div>
@@ -394,7 +268,7 @@
             <option value="በሜትር">በሜትር</option>
             <option value="በካሬ ሜትር">በካሬ ሜትር</option>
             <option value="በወር">በወር</option>
-            <option value="OTHER">ሌላ (በእጅ ይጻፉ)</option>
+            <option value="OTHER">➕ ሌላ (በእጅ ይጻፉ)</option>
           </select>
         </div>
       </div>
@@ -403,26 +277,27 @@
       <div class="filter-row">
         <div>
           <label>ዞን፦</label>
-          <select id="postZone" onchange="updatePostWoredas()"></select>
+          <select id="postZone" onchange="toggleCustomInput('postZone', 'customZoneInput'); updatePostWoredas();"></select>
         </div>
         <div>
           <label>ወረዳ፦</label>
           <select id="postWoreda" onchange="toggleCustomInput('postWoreda', 'customWoredaInput')"></select>
         </div>
       </div>
+      <input type="text" id="customZoneInput" placeholder="የዞኑን ስም እዚህ ይጻፉ..." style="display:none;" maxlength="40" />
       <input type="text" id="customWoredaInput" placeholder="የወረዳውን ስም እዚህ ይጻፉ..." style="display:none;" maxlength="40" />
 
       <label>ዝርዝር መግለጫ፦</label>
-      <textarea id="postDesc" rows="3" placeholder="ስለ ዕቃው ወይም አገልግሎቱ ተጨማሪ መረጃ ይጻፉ..." maxlength="500"></textarea>
+      <textarea id="postDesc" rows="3" placeholder="ተጨማሪ መረጃ ይጻፉ..." maxlength="500"></textarea>
 
-      <label>ፎቶ ይምረጡ (በራሱ መጠኑን አሳንሶ በፍጥነት ይጭናል)፦</label>
+      <label>ፎቶ ይምረጡ፦</label>
       <input type="file" id="postImage" accept="image/*" />
 
       <label>ስልክ ቁጥር፦</label>
       <input type="tel" id="postPhone" placeholder="09... ወይም 07..." maxlength="15" />
 
-      <label style="display:flex; align-items:center; gap:8px; font-size:14.5px;">
-        <input type="checkbox" id="hidePhoneCheck" style="width:19px; height:19px;" />
+      <label style="display:flex; align-items:center; gap:8px; font-size:14px;">
+        <input type="checkbox" id="hidePhoneCheck" style="width:18px; height:18px;" />
         ስልክ ቁጥሬን ደብቅ (በቴሌግራም ብቻ ያግኙኝ)
       </label>
 
@@ -430,41 +305,35 @@
     </div>
   </div>
 
-  <!-- Image Zoom Modal -->
   <div class="modal" id="zoomModal" onclick="closeModal('zoomModal')">
     <div style="max-width:95%; margin:40px auto; text-align:center;">
       <img id="zoomedImg" src="" style="max-width:100%; max-height:85vh; border-radius:12px; border:3px solid #fff;" />
-      <p style="color:#fff; margin-top:10px;">ለመዝጋት ገጹን ይንኩ</p>
     </div>
   </div>
 
-  <!-- Admin Login & Panel Modal -->
   <div class="modal" id="adminModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:19px; font-weight:900;">🔐 የአስተዳዳሪ (Admin) ክፍል</h2>
+        <h2 style="font-size:19px; font-weight:900;">🔐 የአስተዳዳሪ ክፍል</h2>
         <button class="btn-util" onclick="closeModal('adminModal')">✖ ዝጋ</button>
       </div>
       <div id="adminLoginBox" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="email" id="adminEmail" placeholder="የአስተዳዳሪ ኢሜይል" />
-        <input type="password" id="adminPass" placeholder="የይለፍ ቃል (Password)" />
-        <button class="btn-submit" onclick="adminLogin()">ግባ (Login)</button>
+        <input type="email" id="adminEmail" placeholder="ኢሜይል" />
+        <input type="password" id="adminPass" placeholder="የይለፍ ቃል" />
+        <button class="btn-submit" onclick="adminLogin()">ግባ</button>
       </div>
       <div id="adminControlsBox" style="display:none; flex-direction:column; gap:12px;">
-        <p style="color:#16a34a;">✅ በአስተዳዳሪነት ገብተዋል (AdsGram ለእርስዎ ዝግ ነው)</p>
-        <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border);">
-          <h3 style="margin-bottom:8px;">📍 ዞን እና ወረዳ መጨመሪያ</h3>
-          <div class="filter-row" style="margin-bottom:8px;">
-            <input type="text" id="newZoneName" placeholder="አዲስ ዞን ስም..." />
-            <button class="btn-post-main" style="background:var(--primary); color:#fff;" onclick="addNewZone()">+ ዞን ጨምር</button>
-          </div>
-          <select id="adminZoneSelect" style="margin-bottom:8px;"></select>
-          <div class="filter-row">
-            <input type="text" id="newWoredaName" placeholder="አዲስ ወረዳ ስም..." />
-            <button class="btn-post-main" style="background:var(--primary); color:#fff;" onclick="addNewWoreda()">+ ወረዳ ጨምር</button>
-          </div>
+        <p style="color:#16a34a;">✅ በአስተዳዳሪነት ገብተዋል</p>
+        <div class="filter-row">
+          <input type="text" id="newZoneName" placeholder="አዲስ ዞን..." />
+          <button class="btn-post-main" style="background:var(--primary); color:#fff;" onclick="addNewZone()">+ ዞን</button>
         </div>
-        <button class="btn-util" style="background:#fee2e2; color:#991b1b;" onclick="adminLogout()">ውጣ (Logout)</button>
+        <select id="adminZoneSelect"></select>
+        <div class="filter-row">
+          <input type="text" id="newWoredaName" placeholder="አዲስ ወረዳ..." />
+          <button class="btn-post-main" style="background:var(--primary); color:#fff;" onclick="addNewWoreda()">+ ወረዳ</button>
+        </div>
+        <button class="btn-util" style="background:#fee2e2; color:#991b1b;" onclick="adminLogout()">ውጣ</button>
       </div>
     </div>
   </div>
@@ -493,6 +362,10 @@
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.expand(); }
 
+    const tgBaseUrl = "https://t" + ".me/";
+    const headerTgBtn = document.querySelector(".btn-blue-tg");
+    if (headerTgBtn) { headerTgBtn.href = tgBaseUrl + "mebrie23"; }
+
     const ADMIN_TG_ID = 6201044013;
     const currentTgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     const isAdminTg = currentTgUser && Number(currentTgUser.id) === ADMIN_TG_ID;
@@ -505,35 +378,39 @@
     const sectorSubcategories = {
       food: {
         label: "🛒 ሸቀጣሸቀጥና ምግብ",
-        items: ["ጤፍና እህል", "ዘይትና ስኳር", "ማርና ቅቤ", "ቅመማ ቅመም", "የታሸጉ ምግቦች", "መጠጦች", "ሌላ ሸቀጥ"]
+        items: ["ጤፍና እህል", "ዘይትና ስኳር", "ማርና ቅቤ", "ቅመማ ቅመም", "የታሸጉ ምግቦች", "መጠጦች"]
       },
       construction: {
-        label: "🏗 የግንባታ ዕቃዎች",
-        items: ["ሲሚንቶ", "ብረት (Rebar)", "ቆርቆሮና ሚስማር", "አሸዋና ጠጠር", "ብሎኬትና ጡብ", "ቀለምና የቧንቧ ዕቃ", "ሌላ የግንባታ ዕቃ"]
+        label: "🏗 የግንባታ ዕቃዎችና ኮንስትራክሽን",
+        items: [
+          "የኮንስትራክሽን ጨረታዎች", "የፕላን ማጽደቅ እና ዲዛይን", "የግንባታ ፈቃድ እና ማማከር",
+          "የዋጋ ግምት (BOQ)", "ሲሚንቶ", "ብረት (Rebar)", "ቆርቆሮና ሚስማር",
+          "አሸዋና ጠጠር", "ብሎኬትና ጡብ", "ቀለምና የቧንቧ ዕቃ"
+        ]
       },
       realestate: {
         label: "🏠 ቤትና መሬት",
-        items: ["የሚሸጥ ቤት", "የሚከራይ መኖሪያ ቤት", "የሚከራይ ሱቅ/ቢሮ", "መሬት / ቦታ", "መጋዘን", "ሌላ"]
+        items: ["የሚሸጥ ቤት", "የሚከራይ መኖሪያ ቤት", "የሚከራይ ሱቅ/ቢሮ", "መሬት / ቦታ", "መጋዘን"]
       },
       vehicles: {
         label: "🚗 ተሽከርካሪና ማሽነሪ",
-        items: ["የቤት መኪና", "የጭነት መኪና (FSR/ሲኖ)", "ባጃጅና ሞተር", "የግንባታ ማሽነሪ", "መለዋወጫ (Spare Parts)", "ሌላ"]
+        items: ["የቤት መኪና", "የጭነት መኪና (FSR/ሲኖ)", "ባጃጅና ሞተር", "የግንባታ ማሽነሪ", "መለዋወጫ (Spare Parts)"]
       },
       electronics: {
         label: "📱 ኤሌክትሮኒክስ",
-        items: ["ሞባይል ስልክ", "ላፕቶፕና ኮምፒውተር", "ቴሌቪዥንና ፍሪጅ", "ሶላርና ባትሪ", "የስልክ መለዋወጫ", "ሌላ"]
+        items: ["ሞባይል ስልክ", "ላፕቶፕና ኮምፒውተር", "ቴሌቪዥንና ፍሪጅ", "ሶላርና ባትሪ", "የስልክ መለዋወጫ"]
       },
       clothing: {
         label: "👕 አልባሳትና ጫማ",
-        items: ["የባህል ልብስ", "የወንዶች ልብስ", "የሴቶች ልብስ", "የህፃናት ልብስ", "ጫማዎች", "ሌላ"]
+        items: ["የባህል ልብስ", "የወንዶች ልብስ", "የሴቶች ልብስ", "የህፃናት ልብስ", "ጫማዎች"]
       },
       agriculture: {
         label: "🌾 ግብርና እና እንስሳት",
-        items: ["በሬ፣ ላምና ጥጃ", "ፍየልና በግ", "ዶሮና እንቁላል", "አትክልትና ፍራፍሬ", "ማዳበሪያና ምርጥ ዘር", "ሌላ"]
+        items: ["በሬ፣ ላምና ጥጃ", "ፍየልና በግ", "ዶሮና እንቁላል", "አትክልትና ፍራፍሬ", "ማዳበሪያና ምርጥ ዘር"]
       },
       service: {
         label: "🛠 ባለሙያና አገልግሎት",
-        items: ["ግንበኛና አናጺ", "የኤሌክትሪክና ቧንቧ ባለሙያ", "መካኒክ", "ሹፌር", "ጽዳትና ጉልበት ስራ", "አስተማሪ / አማካሪ", "ሌላ አገልግሎት"]
+        items: ["ኮንትራክተር እና ንዑስ ተቋራጭ", "ግንበኛና አናጺ", "የኤሌክትሪክና ቧንቧ ባለሙያ", "መካኒክ", "ሹፌር", "ጽዳትና ጉልበት ስራ", "አስተማሪ / አማካሪ"]
       }
     };
 
@@ -576,13 +453,18 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatDateTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const months = ["ጃንዩወሪ", "ፌብሩወሪ", "ማርች", "ኤፕሪል", "ሜይ", "ጁን", "ጁላይ", "ኦገስት", "ሴፕቴምበር", "ኦክቶበር", "ኖቬምበር", "ዲሴምበር"];
+      const h = String(d.getHours()).padStart(2, "0");
+      const m = String(d.getMinutes()).padStart(2, "0");
+      return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} — ${h}:${m}`;
+    }
+
     function formatPriceInput(input) {
       const raw = input.value.replace(/[^0-9]/g, "");
-      if (!raw) {
-        input.value = "";
-        return;
-      }
-      input.value = Number(raw).toLocaleString("en-US");
+      input.value = raw ? Number(raw).toLocaleString("en-US") : "";
     }
 
     function compressImageToBase64(file) {
@@ -595,7 +477,6 @@
             const MAX_WIDTH = 720;
             let width = img.width;
             let height = img.height;
-
             if (width > MAX_WIDTH) {
               height = Math.round((height * MAX_WIDTH) / width);
               width = MAX_WIDTH;
@@ -643,7 +524,9 @@
       const sec = document.getElementById("postSector").value;
       const subSel = document.getElementById("postSubcategory");
       const items = sectorSubcategories[sec] ? sectorSubcategories[sec].items : [];
-      subSel.innerHTML = items.map(item => `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`).join("");
+      subSel.innerHTML = items.map(item => `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`).join("") +
+        `<option value="OTHER">➕ ሌላ (በእጅ ይጻፉ)</option>`;
+      toggleCustomInput("postSubcategory", "customSubcatInput");
     }
 
     function updateDynamicRoles() {
@@ -652,8 +535,8 @@
       let options = [];
       if (sector === "realestate" || sector === "vehicles") {
         options = ["ሻጭ (እሸጣለሁ)", "አከራይ (አከራያለሁ)", "ተከራይ (እከራያለሁ)", "ፈላጊ (እገዛለሁ)"];
-      } else if (sector === "service") {
-        options = ["ባለሙያ / አገልግሎት ሰጪ", "ቀጣሪ / አገልግሎት ፈላጊ"];
+      } else if (sector === "service" || sector === "construction") {
+        options = ["ሻጭ / አገልግሎት ሰጪ", "ተጫራች / ኮንትራክተር", "ቀጣሪ / ፈላጊ"];
       } else {
         options = ["ሻጭ (እሸጣለሁ)", "ፈላጊ (እገዛለሁ)"];
       }
@@ -668,9 +551,10 @@
 
       filterZone.innerHTML = `<option value="">ሁሉም ዞኖች</option>` + zones.map(z => `<option value="${escapeHTML(z)}">${escapeHTML(z)}</option>`).join("");
       const zoneOpts = zones.map(z => `<option value="${escapeHTML(z)}">${escapeHTML(z)}</option>`).join("");
-      postZone.innerHTML = zoneOpts;
+      postZone.innerHTML = zoneOpts + `<option value="OTHER">➕ ሌላ ዞን (በእጅ ይጻፉ)</option>`;
       adminZone.innerHTML = zoneOpts;
 
+      toggleCustomInput("postZone", "customZoneInput");
       updatePostWoredas();
     }
 
@@ -690,7 +574,7 @@
       const wSelect = document.getElementById("postWoreda");
       const list = tigrayLocations[zone] || [];
       wSelect.innerHTML = list.map(w => `<option value="${escapeHTML(w)}">${escapeHTML(w)}</option>`).join("") +
-        `<option value="OTHER">ሌላ ወረዳ (በእጅ ይጻፉ)</option>`;
+        `<option value="OTHER">➕ ሌላ ወረዳ (በእጅ ይጻፉ)</option>`;
       toggleCustomInput("postWoreda", "customWoredaInput");
     }
 
@@ -722,15 +606,20 @@
         return;
       }
 
-      const unitSel = document.getElementById("postUnit").value;
-      const unit = unitSel === "OTHER" ? document.getElementById("customUnitInput").value.trim() || "ጠቅላላ" : unitSel;
+      const subSel = document.getElementById("postSubcategory").value;
+      const subcategory = subSel === "OTHER" ? document.getElementById("customSubcatInput").value.trim() : subSel;
 
-      const zone = document.getElementById("postZone").value;
+      const unitSel = document.getElementById("postUnit").value;
+      const unit = unitSel === "OTHER" ? document.getElementById("customUnitInput").value.trim() : unitSel;
+
+      const zoneSel = document.getElementById("postZone").value;
+      const zone = zoneSel === "OTHER" ? document.getElementById("customZoneInput").value.trim() : zoneSel;
+
       const woredaSel = document.getElementById("postWoreda").value;
       const woreda = woredaSel === "OTHER" ? document.getElementById("customWoredaInput").value.trim() : woredaSel;
 
-      if (!woreda) {
-        alert("⚠️ እባክዎ ወረዳ ይምረጡ ወይም ይጻፉ!");
+      if (!zone || !woreda) {
+        alert("⚠️ እባክዎ ዞን እና ወረዳ ይምረጡ ወይም ይጻፉ!");
         return;
       }
 
@@ -755,7 +644,7 @@
         await db.collection("listings").add({
           marketType: document.getElementById("postMarketType").value,
           sector: document.getElementById("postSector").value,
-          subcategory: document.getElementById("postSubcategory").value,
+          subcategory,
           role: document.getElementById("postRole").value,
           title,
           price: Number(rawPrice),
@@ -769,6 +658,7 @@
           tgUsername: currentTgUser && currentTgUser.username ? currentTgUser.username : "",
           tgUserId: currentTgUser ? currentTgUser.id : 0,
           sold: false,
+          soldAt: 0,
           boostUntil: 0,
           createdAt: Date.now()
         });
@@ -813,10 +703,12 @@
     }
 
     function shareListing(title, price, unit, zone, woreda) {
-      const appLink = "https://t" + ".me/BintoTigrayBot/app";
-      const shareBase = "https://t" + ".me/share/url?url=";
+      const appLink = tgBaseUrl + "BintoTigrayBot/app";
+      const shareBase = tgBaseUrl + "share/url?url=";
       const formattedPrice = Number(price).toLocaleString("en-US");
-      const text = `📢 ቢንቶ ትግራይ ገበያ\n\n📌 ${title}\n💰 ዋጋ፦ ${formattedPrice} ብር (${unit})\n📍 ቦታ፦ ${zone}፣ ${woreda}\n\n👉 ዝርዝሩን ለማየት፦ ${appLink}`;
+      const unitText = unit ? ` (${unit})` : "";
+      const locText = [zone, woreda].filter(Boolean).join("፣ ");
+      const text = `📢 ቢንቶ ትግራይ ገበያ\n\n📌 ${title}\n💰 ዋጋ፦ ${formattedPrice} ብር${unitText}\n📍 ቦታ፦ ${locText}\n\n👉 ዝርዝሩን ለማየት፦ ${appLink}`;
       if (tg) {
         tg.openTelegramLink(`${shareBase}${encodeURIComponent(appLink)}&text=${encodeURIComponent(text)}`);
       } else {
@@ -833,7 +725,11 @@
     }
 
     async function markAsSold(id, currentStatus) {
-      await db.collection("listings").doc(id).update({ sold: !currentStatus });
+      const nextSold = !currentStatus;
+      await db.collection("listings").doc(id).update({
+        sold: nextSold,
+        soldAt: nextSold ? Date.now() : 0
+      });
     }
 
     async function deleteListing(id) {
@@ -907,13 +803,13 @@
         return;
       }
 
-      const tgBase = "https://t" + ".me/";
-
       container.innerHTML = filtered.map(item => {
         const isBoosted = (item.boostUntil || 0) > now;
         const isFav = favorites.includes(item.id);
-        const isOwner = currentTgUser && item.tgUserId && currentTgUser.id === item.tgUserId;
-        const canManage = isOwner || isAdminLoggedIn || isAdminTg;
+        const isOwner = currentTgUser && item.tgUserId && Number(currentTgUser.id) === Number(item.tgUserId);
+        const isSuperAdmin = isAdminLoggedIn || isAdminTg;
+        const canToggleSold = isOwner || isSuperAdmin;
+
         const marketBadge = item.marketType === "B2B"
           ? `<span class="badge badge-b2b">🏭 B2B (ጅምላ)</span>`
           : `<span class="badge badge-b2c">🛍 B2C (ችርቻሮ)</span>`;
@@ -921,6 +817,17 @@
         const subBadge = item.subcategory
           ? `<span class="badge badge-sector">${escapeHTML(item.subcategory)}</span>`
           : "";
+
+        const roleBadge = item.role
+          ? `<span class="badge badge-role">${escapeHTML(item.role)}</span>`
+          : "";
+
+        const unitText = item.unit ? ` (${escapeHTML(item.unit)})` : "";
+        const locParts = [item.zone, item.woreda].filter(Boolean).map(escapeHTML);
+        const locHtml = locParts.length > 0 ? `<div class="card-meta">📍 ${locParts.join(" — ")}</div>` : "";
+
+        const postedTime = item.createdAt ? `🕒 ተለጠፈ፦ ${formatDateTime(item.createdAt)}` : "";
+        const soldTime = (item.sold && item.soldAt) ? `<br><span style="color:#dc2626; font-weight:800;">✅ ተሸጧል/ተከራይቷል፦ ${formatDateTime(item.soldAt)}</span>` : "";
 
         const imgHtml = item.imageUrl
           ? `<div class="card-img-wrap">
@@ -934,8 +841,8 @@
           : `<span class="btn-call" style="background:#64748b;">🔒 ስልክ ተደብቋል</span>`;
 
         const tgLink = item.tgUsername
-          ? `${tgBase}${escapeHTML(item.tgUsername)}`
-          : `${tgBase}BintoTigray`;
+          ? `${tgBaseUrl}${escapeHTML(item.tgUsername)}`
+          : `${tgBaseUrl}BintoTigray`;
 
         return `
           <div class="card ${isBoosted ? "boosted" : ""}">
@@ -943,12 +850,13 @@
               ${isBoosted ? `<span class="badge badge-boost">⭐ ተመራጭ (Boosted)</span>` : ""}
               ${marketBadge}
               ${subBadge}
-              <span class="badge badge-role">${escapeHTML(item.role)}</span>
+              ${roleBadge}
             </div>
 
             <div class="card-title">${escapeHTML(item.title)}</div>
-            <div class="card-price">${Number(item.price).toLocaleString("en-US")} ብር (${escapeHTML(item.unit)})</div>
-            <div class="card-meta">📍 ${escapeHTML(item.zone)} — ${escapeHTML(item.woreda)}</div>
+            <div class="card-price">${Number(item.price).toLocaleString("en-US")} ብር${unitText}</div>
+            ${locHtml}
+            <div class="card-time">${postedTime}${soldTime}</div>
 
             ${imgHtml}
             ${item.desc ? `<p style="margin-bottom:10px; font-size:15px;">${escapeHTML(item.desc)}</p>` : ""}
@@ -965,16 +873,17 @@
 
             <div class="utility-row">
               <button class="btn-util" onclick="toggleFavorite('${item.id}')">${isFav ? "❤️ ተወዷል" : "🤍 ውደድ"}</button>
-              <button class="btn-util" onclick="shareListing('${escapeHTML(item.title)}', '${item.price}', '${escapeHTML(item.unit)}', '${escapeHTML(item.zone)}', '${escapeHTML(item.woreda)}')">📤 አጋራ</button>
+              <button class="btn-util" onclick="shareListing('${escapeHTML(item.title)}', '${item.price}', '${escapeHTML(item.unit || "")}', '${escapeHTML(item.zone || "")}', '${escapeHTML(item.woreda || "")}')">📤 አጋራ</button>
               <button class="btn-util" onclick="reportListing('${item.id}')">🚩 ቅሬታ</button>
             </div>
 
-            ${canManage ? `
+            ${(canToggleSold || isSuperAdmin) ? `
               <div class="contact-row" style="margin-top:8px;">
-                <button class="btn-util" style="background:#fef3c7;" onclick="markAsSold('${item.id}', ${item.sold})">
-                  ${item.sold ? "✅ እንደገና ክፈት" : "🔴 ተሸጧል/ተከራይቷል በል"}
-                </button>
-                ${(isAdminLoggedIn || isAdminTg) ? `<button class="btn-util" style="background:#fee2e2; color:#991b1b;" onclick="deleteListing('${item.id}')">🗑 አጥፋ</button>` : ""}
+                ${canToggleSold ? `
+                  <button class="btn-util" style="background:#fef3c7;" onclick="markAsSold('${item.id}', ${item.sold})">
+                    ${item.sold ? "✅ እንደገና ክፈት" : "🔴 ተሸጧል/ተከራይቷል በል"}
+                  </button>` : ""}
+                ${isSuperAdmin ? `<button class="btn-util" style="background:#fee2e2; color:#991b1b;" onclick="deleteListing('${item.id}')">🗑 አጥፋ</button>` : ""}
               </div>` : ""}
           </div>
         `;
