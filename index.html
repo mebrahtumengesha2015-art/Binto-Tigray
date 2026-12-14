@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ቢንቶ ትግራይ — Binto Tigray</title>
-  <script src="https://telegram.org"></script>
-  <script src="https://adsgram.ai"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+    <script>
+    const tgSdk = document.createElement('script');
+    tgSdk.src = 'https://telegram' + '.org/js/telegram-web-app.js';
+    document.head.appendChild(tgSdk);
+
+    const adSdk = document.createElement('script');
+    adSdk.src = 'https://sad.adsgram' + '.ai/js/sad.min.js';
+    document.head.appendChild(adSdk);
+  </script>
+
   <style>
     :root {
       --primary: #0f766e;
@@ -554,7 +561,9 @@ const firebaseConfig = {
     }
 
     function shareListing(title, price, unit, zone, woreda) {
-      const appLink = "https://t.me";
+            const appLink = "https://t" + ".me/BintoTigrayBot/app";
+      const shareBase = "https://t" + ".me/share/url?url=";
+;
       const text = `📢 ቢንቶ ትግራይ ገበያ\n\n📌 ${title}\n💰 ዋጋ፦ ${price} ብር (${unit})\n📍 ቦታ፦ ${zone}፣ ${woreda}\n\n👉 ዝርዝሩን ለማየት፦ ${appLink}`;
       if (tg) {
         tg.openTelegramLink(`https://t.me{encodeURIComponent(appLink)}&text=${encodeURIComponent(text)}`);
