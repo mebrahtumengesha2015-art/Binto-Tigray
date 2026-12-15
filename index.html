@@ -859,6 +859,8 @@
       const phone = document.getElementById("postPhone").value.trim();
       let tgUsername = document.getElementById("postTgUsername").value.trim().replace(/^@/, "");
       let hidePhone = document.getElementById("postHidePhone").checked;
+      const wantVip = document.getElementById("postWantVip").checked;
+      const vipRef = document.getElementById("postVipRef").value.trim();
 
       // ለትላልቅ ንብረቶች (ቤትና መሬት፣ ተሽከርካሪ፣ ጨረታ) አድሚኑ ራሱ ካልለጠፈ በቀር በአድሚን በኩል እንዲያልፍ
       const isHighValue = ["ቤትና መሬት", "ተሽከርካሪና ማሽነሪ", "📑 የኮንስትራክሽን እና ሌሎች ጨረታዎች"].includes(category);
@@ -902,6 +904,8 @@
           approved: isAdmin ? true : false,
           verified: isAdmin ? true : false,
           pinned: false,
+          wantVip,
+          vipRef,
           sold: false,
           soldAt: "",
           createdAt: now.getTime(),
