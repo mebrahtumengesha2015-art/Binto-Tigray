@@ -473,6 +473,31 @@
           <input type="checkbox" id="postHidePhone" />
           <label for="postHidePhone" style="margin:0; font-size:14px;">ስልክ ቁጥሬን ደብቅ (ለህዝብ አይታይም፤ በቴሌግራም ወይም በአድሚን ብቻ ያግኙኝ)</label>
         </div>
+        <div class="checkbox-row" style="background:#fffbeb; border:2px solid #f59e0b; padding:12px;">
+          <input type="checkbox" id="postWantVip" onchange="toggleVipBox()" style="width:22px; height:22px;" />
+          <label for="postWantVip" style="margin:0; font-size:16px; font-weight:800; color:#92400e;">⭐ VIP ማስታወቂያ (ከላይ እንዲታይ እና ✔ Verified እንዲሆን እፈልጋለሁ)</label>
+        </div>
+
+        <div id="vipPaymentBox" style="display:none; background:#fefce8; border:2px solid #eab308; border-radius:12px; padding:14px; margin-bottom:14px; font-size:16px; line-height:1.6;">
+          <div style="background:#dcfce7; border:1.5px solid #16a34a; color:#14532d; padding:10px; border-radius:8px; font-weight:800; margin-bottom:10px; font-size:16px;">
+            🎁 የመክፈቻ ቅናሽ፦ ለመጀመሪያዎቹ 20 ነጋዴዎች ለ7 ቀን VIP 100% በነፃ! (ከታች «ነፃ ሙከራ» ብለው ይጻፉ)
+          </div>
+
+          <p style="font-weight:900; color:#854d0e; margin-bottom:6px; font-size:17px;">💳 ከቅናሹ በኋላ ያለው ቀላል ዋጋ፦</p>
+          <ul style="margin-left:20px; margin-bottom:10px; color:#713f12; font-weight:800; font-size:16px;">
+            <li>ለ 7 ቀን (ሳምንታዊ)፦ <b>50 ብር</b></li>
+            <li>ለ 30 ቀን (ወርሃዊ + ✔ Verified)፦ <b>150 ብር</b></li>
+          </ul>
+
+          <p style="font-weight:900; color:#854d0e; margin-bottom:6px; font-size:16px;">የመክፈያ ሂሳብ ቁጥሮች (መብራህቱ መንገሻ)፦</p>
+          <p style="margin-bottom:6px; font-weight:700;">📱 <b>ቴሌብር (Telebirr)፦</b> <b style="color:#0f766e; font-size:17px;">0914311715</b> <button type="button" onclick="copyAcc('0914311715')" style="padding:3px 8px; font-size:13px; font-weight:800; border-radius:6px; border:1px solid #0f766e; background:#fff; cursor:pointer;">📋 ቅዳ</button></p>
+          <p style="margin-bottom:6px; font-weight:700;">🏦 <b>ንግድ ባንክ (CBE)፦</b> <b style="color:#0f766e; font-size:17px;">1000XXXXXXXXX</b> <button type="button" onclick="copyAcc('1000XXXXXXXXX')" style="padding:3px 8px; font-size:13px; font-weight:800; border-radius:6px; border:1px solid #0f766e; background:#fff; cursor:pointer;">📋 ቅዳ</button></p>
+          <p style="margin-bottom:6px; font-weight:700;">🦁 <b>አንበሳ ባንክ (Lion)፦</b> <b style="color:#0f766e; font-size:17px;">00XXXXXXXXXXX</b> <button type="button" onclick="copyAcc('00XXXXXXXXXXX')" style="padding:3px 8px; font-size:13px; font-weight:800; border-radius:6px; border:1px solid #0f766e; background:#fff; cursor:pointer;">📋 ቅዳ</button></p>
+          <p style="margin-bottom:10px; font-weight:700;">🏛 <b>ወጋገን ባንክ (Wegagen)፦</b> <b style="color:#0f766e; font-size:17px;">0XXXXXXXXXXXX</b> <button type="button" onclick="copyAcc('0XXXXXXXXXXXX')" style="padding:3px 8px; font-size:13px; font-weight:800; border-radius:6px; border:1px solid #0f766e; background:#fff; cursor:pointer;">📋 ቅዳ</button></p>
+
+          <label style="font-weight:900; display:block; margin-bottom:5px; font-size:16px; color:#0f172a;">የክፍያ ደረሰኝ ቁጥር ወይም «ነፃ ሙከራ» ብለው ይጻፉ፦</label>
+          <input type="text" id="postVipRef" style="font-size:16px; font-weight:700;" placeholder="ለምሳሌ፦ ነፃ ሙከራ ወይም FT26349..." />
+        </div>
 
         <button type="submit" id="btnSubmitPost" class="btn-submit">✅ ማስታወቂያውን ልቀቅ</button>
       </form>
@@ -716,6 +741,15 @@
     };
 
     window.closePostModal = function() {
+          window.toggleVipBox = function() {
+      const checked = document.getElementById("postWantVip").checked;
+      document.getElementById("vipPaymentBox").style.display = checked ? "block" : "none";
+    };
+
+    window.copyAcc = function(num) {
+      navigator.clipboard.writeText(num);
+      alert("📋 ሂሳብ ቁጥሩ ተቀድቷል፦ " + num);
+    };
       document.getElementById("postModal").classList.remove("open");
     };
 
