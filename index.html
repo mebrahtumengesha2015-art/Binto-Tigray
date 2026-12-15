@@ -1011,6 +1011,7 @@
       let badgesHTML = "";
       if (!item.approved) badgesHTML += `<span class="badge badge-pending">⏳ ማረጋገጫ በመጠባበቅ ላይ</span>`;
       if (item.pinned) badgesHTML += `<span class="badge badge-vip">⭐ VIP ማስታወቂያ</span>`;
+      if (isAdmin && item.wantVip) badgesHTML += `<span class="badge badge-vip" style="font-size:14px;">💰 VIP ጠይቋል (${item.vipRef || "ነፃ ሙከራ"})</span>`;
       if (item.verified) badgesHTML += `<span class="badge badge-verified">✔ የተረጋገጠ ሻጭ</span>`;
       if (item.sold) badgesHTML += `<span class="badge badge-sold">❌ ተሸጧል / ተይዟል</span>`;
       badgesHTML += `<span class="badge badge-cat">${item.category}</span>`;
