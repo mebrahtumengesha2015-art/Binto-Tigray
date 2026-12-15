@@ -495,26 +495,32 @@
         <button class="btn-submit" onclick="loginAdmin()">ግባ</button>
       </div>
 
-      <div id="adminPanelSection" style="display:none;">
+            <div id="adminPanelSection" style="display:none;">
         <p style="color:#16a34a; font-weight:800; margin-bottom:12px;">✅ በአስተዳዳሪነት ገብተዋል (ያልጸደቁ ማስታወቂያዎች ከላይ ይታያሉ)</p>
 
         <div class="form-group">
-          <label>አዲስ ዞን ጨምር፦</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="newZoneInput" placeholder="የዞን ስም..." />
+          <label>ዞን ጨምር ወይም አጥፋ፦</label>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input type="text" id="newZoneInput" placeholder="አዲስ የዞን ስም..." />
             <button class="btn-sm btn-approve" onclick="adminAddZone()">+ ዞን</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <select id="adminTargetZone" onchange="onAdminZoneChange()"></select>
+            <button class="btn-sm btn-del" onclick="adminDeleteZone()">🗑 ዞን አጥፋ</button>
           </div>
         </div>
 
         <div class="form-group">
-          <label>አዲስ ወረዳ ጨምር፦</label>
-          <select id="adminTargetZone" style="margin-bottom:6px;"></select>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="newWoredaInput" placeholder="የወረዳ ስም..." />
+          <label>ወረዳ ጨምር ወይም አጥፋ፦</label>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input type="text" id="newWoredaInput" placeholder="አዲስ የወረዳ ስም..." />
             <button class="btn-sm btn-approve" onclick="adminAddWoreda()">+ ወረዳ</button>
           </div>
+          <div style="display:flex; gap:6px;">
+            <select id="adminTargetWoreda"></select>
+            <button class="btn-sm btn-del" onclick="adminDeleteWoreda()">🗑 ወረዳ አጥፋ</button>
+          </div>
         </div>
-
         <button class="btn-submit" style="background:#dc2626; margin-top:10px;" onclick="logoutAdmin()">ውጣ</button>
       </div>
     </div>
@@ -621,17 +627,11 @@
       await fetchListings();
     }
 
-    async function loadCustomLocations() {
+        async function loadCustomLocations() {
       try {
         const snap = await getDoc(doc(db, "settings", "locations"));
         if (snap.exists() && snap.data().zones) {
-          const savedZones = snap.data().zones;
-          for (const [z, wList] of Object.entries(savedZones)) {
-            if (!ZONES_DATA[z]) ZONES_DATA[z] = [];
-            wList.forEach(w => {
-              if (!ZONES_DATA[z].includes(w)) ZONES_DATA[z].push(w);
-            });
-          }
+          ZONES_DATA = snap.data().zones;
         }
       } catch (e) { console.error(e); }
     }
@@ -1148,13 +1148,26 @@
       document.getElementById("adminModal").classList.remove("open");
     };
 
+        window.onAdminZoneChange = function() {
+      const z = document.getElementById("adminTargetZone").value;
+      const aWor = document.getElementById("adminTargetWoreda");
+      aWor.innerHTML = "";
+      if (z && ZONES_DATA[z]) {
+        ZONES_DATA[z].forEach(w => {
+          aWor.innerHTML += `<option value="${w}">${w}</option>`;
+        });
+      }
+    };
+
     window.loginAdmin = function() {
       const pass = document.getElementById("adminPassInput").value.trim();
+      // ከታች ያለውን "binto2026" ወደምትፈልገው አዲስ የይለፍ ቃል ቀይረው
       if (pass === "binto2026" || currentUser.id === ADMIN_TG_ID) {
         isAdmin = true;
         localStorage.setItem("bt_admin", "true");
         document.getElementById("adminLoginSection").style.display = "none";
         document.getElementById("adminPanelSection").style.display = "block";
+        onAdminZoneChange();
         renderListings();
       } else {
         alert("❌ የተሳሳተ የይለፍ ቃል!");
@@ -1174,10 +1187,22 @@
       const z = document.getElementById("newZoneInput").value.trim();
       if (!z) return;
       if (!ZONES_DATA[z]) ZONES_DATA[z] = [];
-      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA }, { merge: true });
+      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA });
       document.getElementById("newZoneInput").value = "";
       populateDropdowns();
+      onAdminZoneChange();
       alert("✅ አዲስ ዞን ተጨምሯል!");
+    };
+
+    window.adminDeleteZone = async function() {
+      const z = document.getElementById("adminTargetZone").value;
+      if (!z) return;
+      if (!confirm(`«${z}» የሚለውን ዞን ለማጥፋት እርግጠኛ ነዎት?`)) return;
+      delete ZONES_DATA[z];
+      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA });
+      populateDropdowns();
+      onAdminZoneChange();
+      alert("🗑 ዞኑ ጠፍቷል!");
     };
 
     window.adminAddWoreda = async function() {
@@ -1186,12 +1211,26 @@
       if (!z || !w) return;
       if (!ZONES_DATA[z]) ZONES_DATA[z] = [];
       if (!ZONES_DATA[z].includes(w)) ZONES_DATA[z].push(w);
-      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA }, { merge: true });
+      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA });
       document.getElementById("newWoredaInput").value = "";
       populateDropdowns();
+      document.getElementById("adminTargetZone").value = z;
+      onAdminZoneChange();
       alert("✅ አዲስ ወረዳ ተጨምሯል!");
     };
 
+    window.adminDeleteWoreda = async function() {
+      const z = document.getElementById("adminTargetZone").value;
+      const w = document.getElementById("adminTargetWoreda").value;
+      if (!z || !w) return;
+      if (!confirm(`«${w}» የሚለውን ወረዳ ከ«${z}» ለማጥፋት እርግጠኛ ነዎት?`)) return;
+      ZONES_DATA[z] = ZONES_DATA[z].filter(item => item !== w);
+      await setDoc(doc(db, "settings", "locations"), { zones: ZONES_DATA });
+      populateDropdowns();
+      document.getElementById("adminTargetZone").value = z;
+      onAdminZoneChange();
+      alert("🗑 ወረዳው ጠፍቷል!");
+    };
     initApp();
   </script>
 </body>
