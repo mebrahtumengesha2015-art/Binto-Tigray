@@ -520,20 +520,20 @@
     </div>
   </div>
   <script type="module">
-        const fbBase = "https://www." + "https://gstatic.com";
-    const { initializeApp } = await import(fbBase + "firebase-app.js");
-    const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc } = await import(fbBase + "firebase-firestore.js");
+    const h = "https" + "://";
+    const g = "www." + "gstatic" + ".com/firebasejs/10.12.2/";
+    const { initializeApp } = await import(h + g + "firebase-app.js");
+    const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc } = await import(h + g + "firebase-firestore.js");
 
     const firebaseConfig = {
       apiKey: "AIzaSyDO8Lcqwmts-ybKNXB-k2JyF_huc8kAq7w",
-      authDomain: "https://firebaseapp.com",
+      authDomain: "binto--tigray" + ".firebaseapp" + ".com",
       projectId: "binto--tigray",
       storageBucket: "binto--tigray.firebasestorage.app",
       messagingSenderId: "223802347831",
       appId: "1:223802347831:web:1c66595ae1d5c940304ab2",
       measurementId: "G-FYND1GTMLJ"
     };
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
@@ -1043,7 +1043,7 @@
     window.openTgChat = function(username, encodedTitle) {
       const cleanUser = username.replace(/^@/, "");
       const text = encodeURIComponent("ሰላም! ቢንቶ ትግራይ ላይ ስለለጠፉት ማስታወቂያ (" + decodeURIComponent(encodedTitle) + ") ለመጠየቅ ነበር።");
-      const url = "https://" + "t.me/" + cleanUser + "?text=" + text;
+      const url = "https" + "://t." + "me/" + cleanUser + "?text=" + text;
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(url);
       } else {
