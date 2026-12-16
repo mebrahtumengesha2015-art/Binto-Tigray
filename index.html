@@ -49,6 +49,19 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
 
+    .stats-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    .stats-bar span b { color: #facc15; }
+
     .filters-box {
       background: #fff;
       padding: 12px;
@@ -81,6 +94,10 @@
       outline: none;
       border-color: var(--primary);
     }
+    .search-box {
+      border: 2px solid var(--primary);
+      background: #f0fdfa;
+    }
     .btn-reset {
       background: #e2e8f0;
       color: #0f172a;
@@ -91,22 +108,6 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-    }
-    .btn-fav-filter {
-      background: #fff1f2;
-      color: #be123c;
-      border: 1.5px solid #fda4af;
-      border-radius: 9px;
-      padding: 10px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn-fav-filter.active {
-      background: #e11d48;
-      color: #fff;
-      border-color: #e11d48;
     }
 
     .boost-banner {
@@ -172,6 +173,7 @@
       background: #e2e8f0;
       color: #1e293b;
     }
+    .badge-new { background: #16a34a; color: #fff; }
     .badge-cat { background: #ccfbf1; color: #0f766e; }
     .badge-type { background: #e0f2fe; color: #0369a1; }
     .badge-vip { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
@@ -183,8 +185,17 @@
     .card-price { font-size: 19px; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
     .card-loc { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .card-desc { font-size: 15px; color: #334155; margin-bottom: 10px; white-space: pre-line; }
-    .card-time { font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 10px; }
-
+    .card-time { font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+    .scam-note {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 7px;
+      margin-bottom: 10px;
+    }
     .card-actions {
       display: flex;
       flex-wrap: wrap;
@@ -217,8 +228,13 @@
       border: 1.5px solid var(--border);
       border-radius: 9px;
       padding: 9px 12px;
-      font-size: 17px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #be123c;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .btn-fav.liked { background: #ffe4e6; border-color: #f43f5e; }
 
@@ -238,6 +254,7 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-edit { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .btn-sold { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .btn-del { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     .btn-approve { background: #16a34a; color: #fff; }
@@ -325,9 +342,15 @@
     <button class="btn-post-top" onclick="openPostModal()">➕ ለጥፍ</button>
   </header>
 
+  <div class="stats-bar" id="liveStatsBar">
+    <span>📦 ንቁ፦ <b id="statActive">0</b></span>
+    <span>🆕 ዛሬ፦ <b id="statToday">0</b></span>
+    <span>✅ የተሸጡ፦ <b id="statSold">0</b></span>
+  </div>
+
   <section class="filters-box">
     <div class="filter-row-3">
-      <button class="btn-reset" onclick="resetFilters()">🔄 ሁሉንም አጽዳ</button>
+      <button class="btn-reset" onclick="resetFilters()">🔄 አጽዳ</button>
       <select id="filterZone" onchange="onFilterZoneChange()">
         <option value="">📍 ሁሉም ዞኖች</option>
       </select>
@@ -350,10 +373,12 @@
         <option value="">🏷 ሁሉም አይነቶች</option>
         <option value="B2B">🏭 B2B (ጅምላ)</option>
         <option value="B2C">🛍 B2C (ችርቻሮ)</option>
+        <option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ</option>
         <option value="INDIVIDUAL">👤 ለግለሰብ</option>
         <option value="ORG">🏢 ለድርጅት</option>
+        <option value="FAV">❤️ የተወደዱ ብቻ</option>
       </select>
-      <button id="btnFavFilter" class="btn-fav-filter" onclick="toggleFavFilter()">❤ የተወደዱ ብቻ</button>
+      <input type="text" id="filterSearch" class="search-box" placeholder="🔍 በስም ይፈልጉ (ጤፍ፣ ቤት...)" oninput="renderListings()" />
     </div>
   </section>
 
@@ -369,7 +394,6 @@
   <footer>
     © ቢንቶ ትግራይ — የትግራይ ዲጂታል ገበያ <span class="secret-lock" onclick="openAdminModal()">🔐</span>
   </footer>
-
   <!-- Post Listing Modal -->
   <div class="modal" id="postModal">
     <div class="modal-content">
@@ -411,11 +435,15 @@
         </div>
 
         <div class="form-group">
-          <label>ዋጋ (በብር)፦</label>
+          <label id="postPriceLabel">ዋጋ (በብር)፦</label>
           <input type="number" id="postPrice" required min="0" placeholder="ለምሳሌ፦ 15000" />
+          <select id="postPriceMode" style="display:none; margin-top:6px; background:#f0fdfa; border-color:var(--primary);" onchange="onPriceModeChange()">
+            <option value="NEGOTIABLE">በስምምነት (Negotiable)</option>
+            <option value="DOC_FEE">የሰነድ ዋጋ / ደመወዝ በቁጥር አስገባ</option>
+          </select>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" id="unitFormGroup">
           <label>መለኪያ፦</label>
           <select id="postUnit" onchange="toggleCustomInput('postUnit', 'customUnit')">
             <option value="ጠቅላላ">ጠቅላላ</option>
@@ -474,6 +502,7 @@
           <input type="checkbox" id="postHidePhone" />
           <label for="postHidePhone" style="margin:0; font-size:14px;">ስልክ ቁጥሬን ደብቅ (ለህዝብ አይታይም፤ በቴሌግራም ወይም በአድሚን ብቻ ያግኙኝ)</label>
         </div>
+
         <div class="checkbox-row" style="background:#fffbeb; border:2px solid #f59e0b; padding:12px;">
           <input type="checkbox" id="postWantVip" onchange="toggleVipBox()" style="width:22px; height:22px;" />
           <label for="postWantVip" style="margin:0; font-size:16px; font-weight:800; color:#92400e;">⭐ VIP ማስታወቂያ (ከላይ እንዲታይ እና ✔ Verified እንዲሆን እፈልጋለሁ)</label>
@@ -505,6 +534,32 @@
     </div>
   </div>
 
+  <!-- Edit Listing Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ ማስታወቂያ ማስተካከያ</h2>
+        <button class="btn-close" onclick="closeEditModal()">✖ ዝጋ</button>
+      </div>
+      <form onsubmit="saveEditListing(event)">
+        <input type="hidden" id="editDocId" />
+        <div class="form-group">
+          <label>ርዕስ፦</label>
+          <input type="text" id="editTitle" required />
+        </div>
+        <div class="form-group">
+          <label>ዋጋ (በብር — በስምምነት ከሆነ 0 ያድርጉ)፦</label>
+          <input type="number" id="editPrice" required min="0" />
+        </div>
+        <div class="form-group">
+          <label>ዝርዝር መግለጫ፦</label>
+          <textarea id="editDesc" rows="3"></textarea>
+        </div>
+        <button type="submit" id="btnSaveEdit" class="btn-submit">💾 ለውጡን አስቀምጥ</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Admin Modal -->
   <div class="modal" id="adminModal">
     <div class="modal-content">
@@ -521,7 +576,7 @@
         <button class="btn-submit" onclick="loginAdmin()">ግባ</button>
       </div>
 
-            <div id="adminPanelSection" style="display:none;">
+      <div id="adminPanelSection" style="display:none;">
         <p style="color:#16a34a; font-weight:800; margin-bottom:12px;">✅ በአስተዳዳሪነት ገብተዋል (ያልጸደቁ ማስታወቂያዎች ከላይ ይታያሉ)</p>
 
         <div class="form-group">
@@ -551,11 +606,12 @@
       </div>
     </div>
   </div>
+
   <script type="module">
     const h = "https" + "://";
     const g = "www." + "gstatic" + ".com/firebasejs/10.12.2/";
     const { initializeApp } = await import(h + g + "firebase-app.js");
-    const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc } = await import(h + g + "firebase-firestore.js");
+    const { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, increment } = await import(h + g + "firebase-firestore.js");
 
     const firebaseConfig = {
       apiKey: "AIzaSyDO8Lcqwmts-ybKNXB-k2JyF_huc8kAq7w",
@@ -590,8 +646,8 @@
     let isAdmin = (currentUser.id === ADMIN_TG_ID) || (localStorage.getItem("bt_admin") === "true");
     let allListings = [];
     let favorites = JSON.parse(localStorage.getItem("bt_favs") || "[]");
-    let showFavOnly = false;
     let compressedBase64Image = "";
+
     const CATEGORIES_DATA = {
       "ሸቀጣሸቀጥና ምግብ": {
         mode: "GOODS",
@@ -638,6 +694,7 @@
         subs: ["የግንባታ እና ምህንድስና ሥራ", "ሹፌር እና ኦፕሬተር", "ሽያጭ እና ማርኬቲንግ", "ሂሳብ እና አስተዳደር", "የቀን ሥራ እና ባለሙያ", "ሥራ ፈላጊ (CV)"]
       }
     };
+
     let ZONES_DATA = {
       "መቐለ (Mekelle)": ["ሓወልቲ", "ዓዲ ሓቂ", "ቀዳማይ ወያነ", "ኩሓ", "ሰሜን", "ሓድነት", "ዓይደር"],
       "ደቡብ ዞን (South)": ["ማይጨው", "ኣላማጣ", "ኮረም", "መኾኒ", "እንዳመኾኒ", "ራያ ዓዘቦ", "ኦፍላ", "እምባ ኣላጀ"],
@@ -653,7 +710,7 @@
       await fetchListings();
     }
 
-        async function loadCustomLocations() {
+    async function loadCustomLocations() {
       try {
         const snap = await getDoc(doc(db, "settings", "locations"));
         if (snap.exists() && snap.data().zones) {
@@ -719,20 +776,15 @@
       document.getElementById("filterCategory").value = "";
       document.getElementById("filterSubcategory").innerHTML = '<option value="">📑 ሁሉም ንዑስ ዝርዝሮች</option>';
       document.getElementById("filterType").value = "";
-      showFavOnly = false;
-      document.getElementById("btnFavFilter").classList.remove("active");
+      document.getElementById("filterSearch").value = "";
       renderListings();
     };
 
-    window.toggleFavFilter = function() {
-      showFavOnly = !showFavOnly;
-      document.getElementById("btnFavFilter").classList.toggle("active", showFavOnly);
-      renderListings();
-    };
     window.openPostModal = function() {
       document.getElementById("postForm").reset();
       compressedBase64Image = "";
       document.getElementById("imgPreview").style.display = "none";
+      document.getElementById("vipPaymentBox").style.display = "none";
       document.querySelectorAll(".custom-input").forEach(el => el.style.display = "none");
       if (currentUser.username) {
         document.getElementById("postTgUsername").value = "@" + currentUser.username;
@@ -742,7 +794,10 @@
     };
 
     window.closePostModal = function() {
-          window.toggleVipBox = function() {
+      document.getElementById("postModal").classList.remove("open");
+    };
+
+    window.toggleVipBox = function() {
       const checked = document.getElementById("postWantVip").checked;
       document.getElementById("vipPaymentBox").style.display = checked ? "block" : "none";
     };
@@ -750,8 +805,6 @@
     window.copyAcc = function(num) {
       navigator.clipboard.writeText(num);
       alert("📋 ሂሳብ ቁጥሩ ተቀድቷል፦ " + num);
-    };
-      document.getElementById("postModal").classList.remove("open");
     };
 
     window.toggleCustomInput = function(selectId, inputId) {
@@ -761,6 +814,19 @@
       inp.required = (val === "CUSTOM");
     };
 
+    window.onPriceModeChange = function() {
+      const mode = document.getElementById("postPriceMode").value;
+      const priceInp = document.getElementById("postPrice");
+      if (mode === "NEGOTIABLE") {
+        priceInp.style.display = "none";
+        priceInp.required = false;
+        priceInp.value = "0";
+      } else {
+        priceInp.style.display = "block";
+        priceInp.required = true;
+        priceInp.value = "";
+      }
+    };
     window.onPostCategoryChange = function() {
       const cat = document.getElementById("postCategory").value;
       toggleCustomInput("postCategory", "customCategory");
@@ -768,6 +834,10 @@
       const pSub = document.getElementById("postSubcategory");
       const pType = document.getElementById("postMarketType");
       const pRole = document.getElementById("postRole");
+      const priceLabel = document.getElementById("postPriceLabel");
+      const priceInp = document.getElementById("postPrice");
+      const priceMode = document.getElementById("postPriceMode");
+      const unitGroup = document.getElementById("unitFormGroup");
 
       pSub.innerHTML = '<option value="">-- ንዑስ ዝርዝር ይምረጡ --</option>';
       if (cat && CATEGORIES_DATA[cat]) {
@@ -779,20 +849,36 @@
 
       const mode = (cat && CATEGORIES_DATA[cat]) ? CATEGORIES_DATA[cat].mode : "GOODS";
 
+      if (mode === "TENDER" || mode === "JOB") {
+        priceLabel.textContent = (mode === "TENDER") ? "የሰነድ / የጨረታ ዋጋ፦" : "ደመወዝ / ክፍያ፦";
+        priceMode.style.display = "block";
+        priceMode.value = "NEGOTIABLE";
+        priceInp.style.display = "none";
+        priceInp.required = false;
+        priceInp.value = "0";
+        unitGroup.style.display = (mode === "JOB") ? "block" : "none";
+      } else {
+        priceLabel.textContent = "ዋጋ (በብር)፦";
+        priceMode.style.display = "none";
+        priceInp.style.display = "block";
+        priceInp.required = true;
+        unitGroup.style.display = "block";
+      }
+
       if (mode === "GOODS") {
-        pType.innerHTML = '<option value="B2C">🛍 B2C (ችርቻሮ / ለተጠቃሚ)</option><option value="B2B">🏭 B2B (ጅምላ / ለነጋዴ)</option>';
+        pType.innerHTML = '<option value="B2C">🛍 B2C (ችርቻሮ / ለተጠቃሚ)</option><option value="B2B">🏭 B2B (ጅምላ / ለነጋዴ)</option><option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ (ለሁሉም)</option>';
         pRole.innerHTML = '<option value="ሻጭ (Seller)">ሻጭ (እሸጣለሁ)</option><option value="ገዢ (Buyer)">ገዢ (እፈልጋለሁ)</option>';
       } else if (mode === "PROPERTY") {
-        pType.innerHTML = '<option value="INDIVIDUAL">👤 ለግለሰብ</option><option value="ORG">🏢 ለድርጅት</option>';
+        pType.innerHTML = '<option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ (ለሁሉም)</option><option value="INDIVIDUAL">👤 ለግለሰብ</option><option value="ORG">🏢 ለድርጅት</option>';
         pRole.innerHTML = '<option value="አከራይ (Lessor)">አከራይ (አከራያለሁ)</option><option value="ሻጭ (Seller)">ሻጭ (እሸጣለሁ)</option><option value="ተከራይ / ገዢ">ተከራይ / ገዢ (እፈልጋለሁ)</option><option value="ደላላ (Broker)">ደላላ (Broker)</option>';
       } else if (mode === "JOB") {
-        pType.innerHTML = '<option value="ORG">🏢 ለድርጅት</option><option value="INDIVIDUAL">👤 ለግለሰብ</option>';
+        pType.innerHTML = '<option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ (ለሁሉም)</option><option value="ORG">🏢 ለድርጅት</option><option value="INDIVIDUAL">👤 ለግለሰብ</option>';
         pRole.innerHTML = '<option value="ቀጣሪ (Employer)">ቀጣሪ (ሠራተኛ እፈልጋለሁ)</option><option value="ሥራ ፈላጊ (Job Seeker)">ሥራ ፈላጊ (ሥራ እፈልጋለሁ)</option>';
       } else if (mode === "TENDER") {
-        pType.innerHTML = '<option value="ORG">🏢 ለድርጅት</option><option value="INDIVIDUAL">👤 ለግለሰብ</option>';
+        pType.innerHTML = '<option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ (ለሁሉም)</option><option value="ORG">🏢 ለድርጅት</option><option value="INDIVIDUAL">👤 ለግለሰብ</option>';
         pRole.innerHTML = '<option value="ጨረታ አውጪ">ጨረታ አውጪ</option><option value="ተጫራች / አቅራቢ">ተጫራች / አቅራቢ</option>';
       } else {
-        pType.innerHTML = '<option value="INDIVIDUAL">👤 ለግለሰብ</option><option value="ORG">🏢 ለድርጅት</option>';
+        pType.innerHTML = '<option value="BOTH">🏢👤 ለድርጅት እና ለግለሰብ (ለሁሉም)</option><option value="INDIVIDUAL">👤 ለግለሰብ</option><option value="ORG">🏢 ለድርጅት</option>';
         pRole.innerHTML = '<option value="ባለሙያ / አገልግሎት ሰጪ">ባለሙያ / አገልግሎት ሰጪ</option><option value="አገልግሎት ፈላጊ">አገልግሎት ፈላጊ</option>';
       }
     };
@@ -855,7 +941,8 @@
       const marketType = document.getElementById("postMarketType").value;
       const role = document.getElementById("postRole").value;
       const title = document.getElementById("postTitle").value.trim();
-      const price = Number(document.getElementById("postPrice").value);
+      const priceMode = document.getElementById("postPriceMode");
+      const price = (priceMode.style.display === "block" && priceMode.value === "NEGOTIABLE") ? 0 : Number(document.getElementById("postPrice").value);
       const desc = document.getElementById("postDesc").value.trim();
       const phone = document.getElementById("postPhone").value.trim();
       let tgUsername = document.getElementById("postTgUsername").value.trim().replace(/^@/, "");
@@ -863,7 +950,6 @@
       const wantVip = document.getElementById("postWantVip").checked;
       const vipRef = document.getElementById("postVipRef").value.trim();
 
-      // ለትላልቅ ንብረቶች (ቤትና መሬት፣ ተሽከርካሪ፣ ጨረታ) አድሚኑ ራሱ ካልለጠፈ በቀር በአድሚን በኩል እንዲያልፍ
       const isHighValue = ["ቤትና መሬት", "ተሽከርካሪና ማሽነሪ", "📑 የኮንስትራክሽን እና ሌሎች ጨረታዎች"].includes(category);
       const mediatedByAdmin = (!isAdmin && isHighValue);
 
@@ -907,6 +993,7 @@
           pinned: false,
           wantVip,
           vipRef,
+          likesCount: 0,
           sold: false,
           soldAt: "",
           createdAt: now.getTime(),
@@ -948,6 +1035,7 @@
         snap.forEach(d => {
           allListings.push({ id: d.id, ...d.data() });
         });
+        updateStatsBar();
         renderListings();
       } catch (e) {
         console.error(e);
@@ -955,9 +1043,22 @@
       }
     }
 
+    function updateStatsBar() {
+      const approvedItems = allListings.filter(i => i.approved);
+      const activeCount = approvedItems.filter(i => !i.sold).length;
+      const soldCount = approvedItems.filter(i => i.sold).length;
+      const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
+      const todayCount = approvedItems.filter(i => (i.createdAt || 0) >= oneDayAgo).length;
+
+      document.getElementById("statActive").textContent = activeCount;
+      document.getElementById("statToday").textContent = todayCount;
+      document.getElementById("statSold").textContent = soldCount;
+    }
+
     function getTypeLabel(t) {
       if (t === "B2B") return "🏭 B2B (ጅምላ)";
       if (t === "B2C") return "🛍 B2C (ችርቻሮ)";
+      if (t === "BOTH") return "🏢👤 ለድርጅት እና ለግለሰብ";
       if (t === "INDIVIDUAL") return "👤 ለግለሰብ";
       if (t === "ORG") return "🏢 ለድርጅት";
       return t || "";
@@ -970,6 +1071,7 @@
       const fCat = document.getElementById("filterCategory").value;
       const fSub = document.getElementById("filterSubcategory").value;
       const fType = document.getElementById("filterType").value;
+      const fSearch = document.getElementById("filterSearch").value.trim().toLowerCase();
       const myPhones = JSON.parse(localStorage.getItem("bt_my_phones") || "[]");
 
       let filtered = allListings.filter(item => {
@@ -979,17 +1081,28 @@
         if (fWor && item.woreda !== fWor) return false;
         if (fCat && item.category !== fCat) return false;
         if (fSub && item.subcategory !== fSub) return false;
-        if (fType && item.marketType !== fType) return false;
-        if (showFavOnly && !favorites.includes(item.id)) return false;
+        if (fType === "FAV") {
+          if (!favorites.includes(item.id)) return false;
+        } else if (fType) {
+          if (item.marketType !== fType && item.marketType !== "BOTH") return false;
+        }
+        if (fSearch) {
+          const hay = `${item.title || ""} ${item.desc || ""} ${item.category || ""} ${item.subcategory || ""}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
         return true;
       });
 
-      // ቅደም ተከተል፦ 1) ያልጸደቁ (ለአድሚን) 2) VIP/Pinned 3) Boosted/አዲስ
+      const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
       filtered.sort((a, b) => {
         if (!a.approved && b.approved) return -1;
         if (a.approved && !b.approved) return 1;
         if (a.pinned && !b.pinned) return -1;
         if (!a.pinned && b.pinned) return 1;
+        const aOld = (a.createdAt || 0) < thirtyDaysAgo;
+        const bOld = (b.createdAt || 0) < thirtyDaysAgo;
+        if (!aOld && bOld) return -1;
+        if (aOld && !bOld) return 1;
         return (b.boostedAt || b.createdAt || 0) - (a.boostedAt || a.createdAt || 0);
       });
 
@@ -1000,10 +1113,15 @@
 
       container.innerHTML = filtered.map(item => buildCardHTML(item, myPhones)).join("");
     };
+
     function buildCardHTML(item, myPhones) {
       const isOwner = (item.ownerId === currentUser.id) || (item.phone && myPhones.includes(item.phone));
       const isLiked = favorites.includes(item.id);
-      const formattedPrice = Number(item.price || 0).toLocaleString("en-US") + " ብር";
+      const likesNum = item.likesCount || 0;
+      const isNew = (Date.now() - (item.createdAt || 0)) < (24 * 60 * 60 * 1000);
+      const priceText = Number(item.price || 0) > 0
+        ? `${Number(item.price).toLocaleString("en-US")} ብር <span style="font-size:14px; font-weight:700; color:#475569;">(${item.unit || "ጠቅላላ"})</span>`
+        : `በስምምነት / የሰነድ ዋጋ`;
 
       let cardClass = "card";
       if (!item.approved) cardClass += " pending-card";
@@ -1012,6 +1130,7 @@
       let badgesHTML = "";
       if (!item.approved) badgesHTML += `<span class="badge badge-pending">⏳ ማረጋገጫ በመጠባበቅ ላይ</span>`;
       if (item.pinned) badgesHTML += `<span class="badge badge-vip">⭐ VIP ማስታወቂያ</span>`;
+      if (isNew && !item.sold) badgesHTML += `<span class="badge badge-new">🆕 አዲስ</span>`;
       if (isAdmin && item.wantVip) badgesHTML += `<span class="badge badge-vip" style="font-size:14px;">💰 VIP ጠይቋል (${item.vipRef || "ነፃ ሙከራ"})</span>`;
       if (item.verified) badgesHTML += `<span class="badge badge-verified">✔ የተረጋገጠ ሻጭ</span>`;
       if (item.sold) badgesHTML += `<span class="badge badge-sold">❌ ተሸጧል / ተይዟል</span>`;
@@ -1022,7 +1141,6 @@
 
       let imgHTML = item.image ? `<img src="${item.image}" class="card-img" alt="${item.title}" loading="lazy" />` : "";
 
-      // የመገናኛ በተኖች (ስልክ / ቴሌግራም / በአድሚን በኩል)
       let contactHTML = "";
       if (item.mediatedByAdmin) {
         contactHTML += `<button class="btn-act btn-admin-med" onclick="openTgChat('${ADMIN_TG_USER}', '${encodeURIComponent(item.title)}')">💬 በቢንቶ አድሚን በኩል ይጠይቁ</button>`;
@@ -1043,12 +1161,12 @@
         }
       }
 
-      // የባለቤትነት እና የአስተዳዳሪ መቆጣጠሪያዎች
       let controlsHTML = "";
       if (isOwner || isAdmin) {
         controlsHTML += `<div class="owner-controls">`;
+        controlsHTML += `<button class="btn-sm btn-edit" onclick="openEditModal('${item.id}')">✏️ አስተካክል</button>`;
         if (!item.sold) {
-          controlsHTML += `<button class="btn-sm btn-sold" onclick="markAsSold('${item.id}')">✔ ተሸጠ</button>`;
+          controlsHTML += `<button class="btn-sm btn-sold" onclick="markAsSold('${item.id}')">✔ ተሸጧል</button>`;
         }
         if (isAdmin && !item.approved) {
           controlsHTML += `<button class="btn-sm btn-approve" onclick="approveListing('${item.id}')">✅ አጽድቅ</button>`;
@@ -1067,13 +1185,14 @@
           <div class="card-body">
             <div class="badges">${badgesHTML}</div>
             <h3 class="card-title">${item.title}</h3>
-            <div class="card-price">${formattedPrice} <span style="font-size:14px; font-weight:700; color:#475569;">(${item.unit || "ጠቅላላ"})</span></div>
+            <div class="card-price">${priceText}</div>
             <div class="card-loc">📍 ${item.zone} — ${item.woreda}</div>
             ${item.desc ? `<p class="card-desc">${item.desc}</p>` : ""}
             <div class="card-time">🕒 የተለጠፈው፦ ${item.createdAtStr || ""} ${item.soldAt ? " | ✅ የተሸጠው፦ " + item.soldAt : ""}</div>
+            <div class="scam-note">⚠️ ዕቃውን በአካል ሳያዩ ቅድሚያ ክፍያ አይፈጽሙ።</div>
             <div class="card-actions">
               ${contactHTML}
-              <button class="btn-fav ${isLiked ? "liked" : ""}" onclick="toggleFav('${item.id}')" title="ወደ ተወደዱ ጨምር">${isLiked ? "❤️" : "🤍"}</button>
+              <button class="btn-fav ${isLiked ? "liked" : ""}" onclick="toggleFav('${item.id}')" title="ወደ ተወደዱ ጨምር">${isLiked ? "❤️" : "🤍"} <span>${likesNum}</span></button>
             </div>
             ${controlsHTML}
           </div>
@@ -1091,14 +1210,63 @@
       }
     };
 
-    window.toggleFav = function(id) {
-      if (favorites.includes(id)) {
+    window.toggleFav = async function(id) {
+      const idx = allListings.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const alreadyLiked = favorites.includes(id);
+
+      if (alreadyLiked) {
         favorites = favorites.filter(f => f !== id);
+        allListings[idx].likesCount = Math.max(0, (allListings[idx].likesCount || 0) - 1);
       } else {
         favorites.push(id);
+        allListings[idx].likesCount = (allListings[idx].likesCount || 0) + 1;
       }
       localStorage.setItem("bt_favs", JSON.stringify(favorites));
       renderListings();
+
+      try {
+        await updateDoc(doc(db, "listings", id), {
+          likesCount: increment(alreadyLiked ? -1 : 1)
+        });
+      } catch (e) { console.error(e); }
+    };
+
+    window.openEditModal = function(id) {
+      const item = allListings.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editDocId").value = id;
+      document.getElementById("editTitle").value = item.title || "";
+      document.getElementById("editPrice").value = item.price || 0;
+      document.getElementById("editDesc").value = item.desc || "";
+      document.getElementById("editModal").classList.add("open");
+    };
+
+    window.closeEditModal = function() {
+      document.getElementById("editModal").classList.remove("open");
+    };
+
+    window.saveEditListing = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById("editDocId").value;
+      const title = document.getElementById("editTitle").value.trim();
+      const price = Number(document.getElementById("editPrice").value);
+      const desc = document.getElementById("editDesc").value.trim();
+      const btn = document.getElementById("btnSaveEdit");
+
+      btn.disabled = true;
+      btn.textContent = "በማስቀመጥ ላይ...";
+      try {
+        await updateDoc(doc(db, "listings", id), { title, price, desc });
+        closeEditModal();
+        alert("✅ ማስታወቂያው ተስተካክሏል!");
+        await fetchListings();
+      } catch (err) {
+        alert("❌ ማስተካከል አልተቻለም።");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 ለውጡን አስቀምጥ";
+      }
     };
 
     window.triggerFreeBoost = async function() {
@@ -1175,7 +1343,6 @@
       await fetchListings();
     };
 
-    // Admin Modal Controls
     window.openAdminModal = function() {
       document.getElementById("adminModal").classList.add("open");
       if (isAdmin) {
@@ -1188,7 +1355,7 @@
       document.getElementById("adminModal").classList.remove("open");
     };
 
-        window.onAdminZoneChange = function() {
+    window.onAdminZoneChange = function() {
       const z = document.getElementById("adminTargetZone").value;
       const aWor = document.getElementById("adminTargetWoreda");
       aWor.innerHTML = "";
@@ -1201,7 +1368,6 @@
 
     window.loginAdmin = function() {
       const pass = document.getElementById("adminPassInput").value.trim();
-      // ከታች ያለውን "binto2026" ወደምትፈልገው አዲስ የይለፍ ቃል ቀይረው
       if (pass === "binto2026" || currentUser.id === ADMIN_TG_ID) {
         isAdmin = true;
         localStorage.setItem("bt_admin", "true");
@@ -1271,14 +1437,8 @@
       onAdminZoneChange();
       alert("🗑 ወረዳው ጠፍቷል!");
     };
+
     initApp();
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
