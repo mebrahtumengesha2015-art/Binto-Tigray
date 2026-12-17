@@ -1005,9 +1005,7 @@
       btn.textContent = "በመላክ ላይ...";
 
       try {
-        const now = new Date();
-        const dateStr = now.toLocaleDateString("am-ET") + " " + now.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit" });
-
+        const dateStr = getEthiopianDateStr(now);
         const docData = {
           category,
           subcategory,
@@ -1383,7 +1381,7 @@ window.openTgChat = function(username, encodedTitle) {
     window.markAsSold = async function(id) {
       if (!confirm("ይህ ዕቃ/አገልግሎት መሸጡን ወይም መያዙን እርግጠኛ ነዎት?")) return;
       const now = new Date();
-      const soldStr = now.toLocaleDateString("am-ET") + " " + now.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit" });
+      const soldStr = getEthiopianDateStr(now);
       await updateDoc(doc(db, "listings", id), { sold: true, soldAt: soldStr });
       await fetchListings();
     };
