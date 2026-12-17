@@ -653,6 +653,20 @@
     const ADMIN_PHONE = "0914311715";
     const ADMIN_TG_USER = "mebrie23";
     const ADSGRAM_BLOCK_ID = "65839";
+    function getEthiopianDateStr(dateObj) {
+      try {
+        const fmt = new Intl.DateTimeFormat("am-ET-u-ca-ethiopic", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+        const ethDate = fmt.format(dateObj);
+        const timeStr = dateObj.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit" });
+        return `${ethDate} ዓ.ም. (${timeStr})`;
+      } catch (e) {
+        return dateObj.toLocaleDateString("am-ET");
+      }
+    }
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
