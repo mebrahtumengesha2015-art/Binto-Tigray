@@ -1188,6 +1188,28 @@
         controlsHTML += `</div>`;
       }
 
+            const isSeeker = (item.role || "").includes("ፈላጊ") || (item.role || "").includes("ገዢ") || (item.role || "").includes("ተከራይ") || (item.role || "").includes("ተጫራች");
+      const matches = allListings.filter(m => {
+        if (!m.approved || m.sold || m.id === item.id) return false;
+        if (m.category !== item.category || m.zone !== item.zone) return false;
+        const mIsSeeker = (m.role || "").includes("ፈላጊ") || (m.role || "").includes("ገዢ") || (m.role || "").includes("ተከራይ") || (m.role || "").includes("ተጫራች");
+        return isSeeker !== mIsSeeker;
+      });
+
+      let matchHTML = "";
+      if (matches.length > 0 && !item.sold) {
+        const label = isSeeker ? `🔗 ተዛማጅ ሻጮች / አቅራቢዎች (${matches.length} ተገኝተዋል)` : `🔗 ይህንን የሚፈልጉ ገዢዎች (${matches.length} ተገኝተዋል)`;
+        const listItems = matches.slice(0, 3).map(m => {
+          const actionBtn = (item.mediatedByAdmin || m.mediatedByAdmin)
+            ? `<button onclick="openTgChat('${ADMIN_TG_USER}', '${encodeURIComponent(m.title)}')" style="background:#7c3aed; color:#fff; border:none; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">በአድሚን አገናኝ</button>`
+            : (m.tgUsername
+                ? `<button onclick="openTgChat('${m.tgUsername}', '${encodeURIComponent(m.title)}')" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer;">💬 ቴሌግራም</button>`
+                : (!m.hidePhone && m.phone ? `<a href="tel:${m.phone}" style="background:#16a34a; color:#fff; text-decoration:none; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:800;">📞 ደውል</a>` : ""));
+          return `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 0; border-top:1px dashed #cbd5e1; font-size:13px;"><span>• <b>${m.title}</b> (${m.woreda})</span>${actionBtn}</div>`;
+        }).join("");
+        matchHTML = `<div style="background:#f0fdfa; border:1.5px solid #0f766e; border-radius:9px; padding:8px 10px; margin-bottom:10px;"><div style="font-size:13px; font-weight:800; color:#0f766e; margin-bottom:4px;">${label}</div>${listItems}</div>`;
+      }
+
       return `
         <article class="${cardClass}">
           ${imgHTML}
@@ -1198,6 +1220,7 @@
             <div class="card-loc">📍 ${item.zone} — ${item.woreda}</div>
             ${item.desc ? `<p class="card-desc">${item.desc}</p>` : ""}
             <div class="card-time">🕒 የተለጠፈው፦ ${item.createdAtStr || ""} ${item.soldAt ? " | ✅ የተሸጠው፦ " + item.soldAt : ""}</div>
+            ${matchHTML}
             <div class="scam-note">⚠️ ዕቃውን በአካል ሳያዩ ቅድሚያ ክፍያ አይፈጽሙ።</div>
             <div class="card-actions">
               ${contactHTML}
@@ -1207,7 +1230,6 @@
           </div>
         </article>
       `;
-    }
     window.openTgChat = function(username, encodedTitle) {
       const cleanUser = username.replace(/^@/, "");
       const text = encodeURIComponent("ሰላም! ቢንቶ ትግራይ ላይ ስለለጠፉት ማስታወቂያ (" + decodeURIComponent(encodedTitle) + ") ለመጠየቅ ነበር።");
