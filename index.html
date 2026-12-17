@@ -1084,11 +1084,17 @@
         if (fWor && item.woreda !== fWor) return false;
         if (fCat && item.category !== fCat) return false;
         if (fSub && item.subcategory !== fSub) return false;
+        const isSeeker = (item.role || "").includes("ፈላጊ") || (item.role || "").includes("ገዢ") || (item.role || "").includes("ተከራይ") || (item.role || "").includes("ተጫራች");
         if (fType === "FAV") {
           if (!favorites.includes(item.id)) return false;
+        } else if (fType === "WANTED") {
+          if (!isSeeker) return false;
+        } else if (fType === "OFFER") {
+          if (isSeeker) return false;
         } else if (fType) {
           if (item.marketType !== fType && item.marketType !== "BOTH") return false;
         }
+
         if (fSearch) {
           const hay = `${item.title || ""} ${item.desc || ""} ${item.category || ""} ${item.subcategory || ""}`.toLowerCase();
           if (!hay.includes(fSearch)) return false;
