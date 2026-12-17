@@ -1221,12 +1221,15 @@
         controlsHTML += `</div>`;
       }
 
-            const isSeeker = (item.role || "").includes("ፈላጊ") || (item.role || "").includes("ገዢ") || (item.role || "").includes("ተከራይ") || (item.role || "").includes("ተጫራች");
-      const matches = allListings.filter(m => {
+                  const matches = allListings.filter(m => {
         if (!m.approved || m.sold || m.id === item.id) return false;
-        if (m.category !== item.category || m.zone !== item.zone) return false;
+        if (m.category !== item.category) return false;
         const mIsSeeker = (m.role || "").includes("ፈላጊ") || (m.role || "").includes("ገዢ") || (m.role || "").includes("ተከራይ") || (m.role || "").includes("ተጫራች");
         return isSeeker !== mIsSeeker;
+      }).sort((a, b) => {
+        const aScore = (a.woreda === item.woreda ? 2 : 0) + (a.zone === item.zone ? 1 : 0);
+        const bScore = (b.woreda === item.woreda ? 2 : 0) + (b.zone === item.zone ? 1 : 0);
+        return bScore - aScore;
       });
 
       let matchHTML = "";
