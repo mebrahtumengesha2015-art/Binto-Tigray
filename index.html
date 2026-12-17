@@ -1227,10 +1227,11 @@
               <button class="btn-fav ${isLiked ? "liked" : ""}" onclick="toggleFav('${item.id}')" title="ወደ ተወደዱ ጨምር">${isLiked ? "❤️" : "🤍"} <span>${likesNum}</span></button>
             </div>
             ${controlsHTML}
-          </div>
-        </article>
-      `;
-    window.openTgChat = function(username, encodedTitle) {
+              </div>
+  </article>
+`;
+}
+window.openTgChat = function(username, encodedTitle) {
       const cleanUser = username.replace(/^@/, "");
       const text = encodeURIComponent("ሰላም! ቢንቶ ትግራይ ላይ ስለለጠፉት ማስታወቂያ (" + decodeURIComponent(encodedTitle) + ") ለመጠየቅ ነበር።");
       const url = "https" + "://t." + "me/" + cleanUser + "?text=" + text;
