@@ -1261,12 +1261,26 @@
             <div class="card-actions">
               ${contactHTML}
               <button class="btn-fav ${isLiked ? "liked" : ""}" onclick="toggleFav('${item.id}')" title="ወደ ተወደዱ ጨምር">${isLiked ? "❤️" : "🤍"} <span>${likesNum}</span></button>
+              <button class="btn-fav" onclick="shareListing('${item.id}')" title="ለጓደኛ አጋራ" style="background:#e0f2fe; border-color:#7dd3fc; color:#0369a1;">📤 አጋራ</button>
             </div>
             ${controlsHTML}
               </div>
   </article>
 `;
 }
+      window.shareListing = function(id) {
+      const item = allListings.find(x => x.id === id);
+      if (!item) return;
+      const priceTxt = Number(item.price || 0) > 0 ? `${Number(item.price).toLocaleString("en-US")} ብር (${item.unit || "ጠቅላላ"})` : "በስምምነት";
+      const shareText = `📢 ${item.title}\n💰 ዋጋ፦ ${priceTxt}\n📍 ቦታ፦ ${item.zone} - ${item.woreda}\n\n👉 ዝርዝሩን ለማየትና ለመግዛት ቢንቶ ትግራይን ይክፈቱ፦`;
+      const appUrl = "https://t.me";
+      const tgShareUrl = "https://t.me" + encodeURIComponent(appUrl) + "&text=" + encodeURIComponent(shareText);
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(tgShareUrl);
+      } else {
+        window.open(tgShareUrl, "_blank");
+      }
+    };  
 window.openTgChat = function(username, encodedTitle) {
       const cleanUser = username.replace(/^@/, "");
       const text = encodeURIComponent("ሰላም! ቢንቶ ትግራይ ላይ ስለለጠፉት ማስታወቂያ (" + decodeURIComponent(encodedTitle) + ") ለመጠየቅ ነበር።");
