@@ -1220,7 +1220,7 @@
         controlsHTML += `<button class="btn-sm btn-del" onclick="deleteListing('${item.id}')">🗑 አጥፋ</button>`;
         controlsHTML += `</div>`;
       }
-
+      const isSeeker = (item.role || "").includes("ፈላጊ") || (item.role || "").includes("ገዢ") || (item.role || "").includes("ተከራይ") || (item.role || "").includes("ተጫራች");
         const matches = allListings.filter(m => {
         if (!m.approved || m.sold || m.id === item.id) return false;
         if (m.category !== item.category) return false;
