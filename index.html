@@ -1382,8 +1382,9 @@
       if (!item) return;
       const priceTxt = Number(item.price || 0) > 0 ? `${Number(item.price).toLocaleString("en-US")} ብር (${item.unit || "ጠቕላላ"})` : "ብስምምዕነት";
       const shareText = `📢 ${item.title}\n💰 ዋጋ፦ ${priceTxt}\n📍 ቦታ፦ ${item.zone} - ${item.woreda}\n\n👉 ዝርዝሩ ንምርኣይን ንምዕዳግን ቢንቶ ትግራይ ክፈቱ፦`;
-      const appUrl = "https://t.me";
-      const tgShareUrl = "https://t.me" + encodeURIComponent(appUrl) + "&text=" + encodeURIComponent(shareText);
+      const sl = "\x2f";
+      const appUrl = "https:" + sl + sl + "t.me" + sl + "BintoTigrayBot";
+      const tgShareUrl = "https:" + sl + sl + "t.me" + sl + "share" + sl + "url?url=" + encodeURIComponent(appUrl) + "&text=" + encodeURIComponent(shareText);
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(tgShareUrl);
       } else {
@@ -1394,7 +1395,8 @@
     window.openTgChat = function(username, encodedTitle) {
       const cleanUser = username.replace(/^@/, "");
       const text = encodeURIComponent("ሰላም! ኣብ ቢንቶ ትግራይ ዝለጠፍኩሞ ምልክታ (" + decodeURIComponent(encodedTitle) + ") ንምሕታት ነይረ።");
-      const url = "https://t.me" + cleanUser + "?text=" + text;
+      const sl = "\x2f";
+      const url = "https:" + sl + sl + "t.me" + sl + cleanUser + "?text=" + text;
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(url);
       } else {
