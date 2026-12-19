@@ -1010,7 +1010,8 @@
       const price = (priceMode.style.display === "block" && priceMode.value === "NEGOTIABLE") ? 0 : Number(document.getElementById("postPrice").value);
       const desc = document.getElementById("postDesc").value.trim();
       const phone = document.getElementById("postPhone").value.trim();
-      let tgUsername = document.getElementById("postTgUsername").value.trim().replace(/^@/, "");
+     let rawTg = document.getElementById("postTgUsername").value.trim().replace(/^@/, "");
+      let tgUsername = /^[a-zA-Z0-9_]{5,32}$/.test(rawTg) ? rawTg : "";
       let hidePhone = document.getElementById("postHidePhone").checked;
       const wantVip = document.getElementById("postWantVip").checked;
       const vipRef = document.getElementById("postVipRef").value.trim();
