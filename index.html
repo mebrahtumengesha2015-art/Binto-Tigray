@@ -1243,7 +1243,8 @@
           contactHTML += `<a href="tel:${item.phone}" class="btn-act btn-call">📞 ሕቡእ (${item.phone})</a>`;
         }
 
-        if (item.tgUsername) {
+         const validTg = /^[a-zA-Z0-9_]{5,32}$/.test((item.tgUsername || "").replace(/^@/, ""));
+        if (validTg) {
           contactHTML += `<button class="btn-act btn-tg" onclick="openTgChat('${item.tgUsername}', '${encodeURIComponent(item.title)}')">💬 ቴሌግራም</button>`;
         } else if (item.hidePhone) {
           contactHTML += `<button class="btn-act btn-admin-med" onclick="openTgChat('${ADMIN_TG_USER}', '${encodeURIComponent(item.title)}')">💬 ብኣድሚን ኣቢልኩም ሕተቱ</button>`;
